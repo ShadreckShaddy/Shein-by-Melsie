@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHEIN by Melsie</title>
+  <meta name="description" content="Your trusted SHEIN shopping partner in Zimbabwe! Women, Men & Kids Fashion. Pay with EcoCash / InnBucks. Just add $1 per item.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff2e88">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SHEIN by Melsie">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <!-- Legacy markup remains unchanged. Module loading is appended only; app.js compatibility remains active. -->
+  <div id="scrollProgress"></div>
+  <header class="topbar">
+    <button id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="logo"><i class="fa-solid fa-crown"></i> <b>SHEIN</b> <span>by Melsie</span></div>
+    <button class="cart-btn" onclick="showPage('cart')"><i class="fa-solid fa-bag-shopping"></i> <span id="cartCount">0</span></button>
+  </header>
+
+  <div id="mainMenu" hidden></div>
+  <nav id="bottomNav"></nav>
+  <aside id="sidebar"></aside>
+  <div id="overlay"></div>
+  <main><div id="pageContent"></div></main>
+  <div id="toast"></div>
+  <div id="backTop"></div>
+
+  <div id="splash" aria-hidden="true">
+    <div class="splash-card">
+      <div id="splash1"><h2>Welcome to SHEIN by Melsie</h2></div>
+      <div id="splash2" style="display:none"><h2>How It Works</h2></div>
+      <div id="splash3" style="display:none"><h2>Pay With EcoCash or InnBucks</h2></div>
+      <div id="splash4" style="display:none">
+        <h2>Login or Sign Up</h2>
+        <div id="loginBox"><input id="loginEmail" type="email" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button onclick="doAuthLogin()">Login</button></div>
+        <div id="signupBox" style="display:none"><input id="signupName" placeholder="Name"><input id="signupPhone" placeholder="WhatsApp"><input id="signupCity" placeholder="City"><input id="signupEmail" type="email" placeholder="Email"><input id="signupPass" type="password" placeholder="Password"><input id="signupPass2" type="password" placeholder="Confirm Password"><button onclick="doAuthSignUp()">Sign Up</button></div>
+      </div>
+      <button id="splashSkipTop" onclick="skipSplash()">Skip</button>
+      <div id="splashDots"><span id="dot1"></span><span id="dot2"></span><span id="dot3"></span><span id="dot4"></span></div>
+      <button id="splashNextBtn" onclick="nextSplash()">Next</button>
+      <p id="splashStepLabel">Step <span id="splashStepNum">1</span> of 4</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="supabase-products.js"></script>
+  <script src="js/secure-runtime.js"></script>
+</body>
+</html>
