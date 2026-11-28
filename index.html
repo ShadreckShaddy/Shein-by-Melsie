@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHEIN by Melsie</title>
+<meta name="description" content="Your trusted SHEIN shopping partner in Zimbabwe! Women, Men & Kids Fashion. Pay with EcoCash / InnBucks. Just add $1 per item.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff2e88">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SHEIN by Melsie">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body>
+<div id="scrollProgress"></div>
+<header class="topbar">
+  <button id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  <div class="logo"><i class="fa-solid fa-crown"></i> <b>SHEIN</b> <span>by Melsie</span></div>
+  <button class="cart-btn" onclick="showPage('cart')"><i class="fa-solid fa-bag-shopping"></i> <span id="cartCount">0</span></button>
+</header>
+<div class="layout">
+  <aside id="sidebar">
+    <div class="profile">
+      <div class="hero-img"><i class="fa-solid fa-crown"></i> SHEIN<br><span>by Melsie</span></div>
+      <b><i class="fa-solid fa-bag-shopping"></i> Shop Smart. Pay Less.</b><p>Look Amazing. <i class="fa-solid fa-heart" style="color:#ff2e88"></i></p>
+      <p class="trust"><i class="fa-solid fa-shield-halved"></i> Your trusted SHEIN shopping partner in Zimbabwe!</p>
+      <a class="wa-btn" href="https://wa.me/263786895623?text=Hi%20Melsie!%20I%20want%20to%20place%20a%20SHEIN%20order" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+      <div class="pay-logos">
+        <div class="logo-ecocash"><span class="eco">Eco</span><span class="cash">Cash</span></div>
+        <div class="logo-innbucks"><span class="dots"><i></i><i></i><i></i><i></i></span><span>InnBucks</span></div>
+      </div>
+      <button class="copy-btn" onclick="copyContact()"><i class="fa-solid fa-copy"></i> Copy Payment Number</button>
+      <small style="color:#666"><i class="fa-solid fa-lock"></i> Tap to copy - number stays private</small>
+    </div>
+    <nav id="mainMenu"></nav>
+    <div class="promo"><b><i class="fa-solid fa-tag"></i> Just add $1 per item!</b><br>e.g. $12 + $1 = $13<br><small>Simple &amp; Affordable! <i class="fa-solid fa-heart"></i></small></div><br>
+  </aside>
+  <div id="overlay"></div>
+  
+  <main>
+    <div id="pageContent"></div>
+    <footer class="main-footer">
+      <p><i class="fa-solid fa-crown"></i> <b>SHEIN by Melsie</b></p>
+      <p><i class="fa-brands fa-whatsapp"></i> WhatsApp Us &nbsp;|&nbsp; <i class="fa-solid fa-credit-card"></i> EcoCash &nbsp;|&nbsp; <i class="fa-solid fa-mobile-screen"></i> InnBucks</p>
+      <div class="footer-logos">
+        <div class="logo-ecocash small"><span class="eco">Eco</span><span class="cash">Cash</span></div>
+        <div class="logo-innbucks small"><span class="dots"><i></i><i></i><i></i><i></i></span><span>InnBucks</span></div>
+      </div>
+      <p><i class="fa-solid fa-location-dot"></i> Zimbabwe • Delivery / Collection Available • Shop Smart. Pay Less. Look Amazing.</p>
+      <p style="font-size:12px;color:#999">© 2026 SHEIN by Melsie. All rights reserved.</p>
+    </footer>
+  </main>
+</div>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+<button id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<a class="float-wa" href="https://wa.me/263786895623?text=Hi%20Melsie!%20I%20want%20to%20order" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="chatFab" onclick="openChat()" aria-label="Chat"><i class="fa-solid fa-comments"></i><span id="chatBadge">1</span></button>
+<div id="chatBox">
+  <div class="chat-head">
+    <div><i class="fa-solid fa-crown"></i> <b>Melsie Assistant</b><br><small><span class="online-dot"></span> Online • Replies instantly</small></div>
+    <button onclick="closeChat()" aria-label="Close chat">✕</button>
+  </div>
+  
+  <div id="chatMessages"></div>
+  <div class="chat-quick">
+    <button onclick="askFAQByIndex(0)"><i class="fa-solid fa-truck-fast"></i> Delivery time?</button>
+    <button onclick="askFAQByIndex(1)"><i class="fa-solid fa-tag"></i> Service fee?</button>
+    <button onclick="askFAQByIndex(2)"><i class="fa-solid fa-credit-card"></i> How to pay?</button>
+    <button onclick="askFAQByIndex(3)"><i class="fa-solid fa-wallet"></i> My balance?</button>
+    <button onclick="askFAQByIndex(4)"><i class="fa-solid fa-ruler"></i> Size guide?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendChat()">
+    <button onclick="sendChat()" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+  <a class="chat-wa" href="https://wa.me/263786895623?text=Hi%20Melsie!%20I%20need%20help" target="_blank"><i class="fa-brands fa-whatsapp"></i> Talk to Melsie on WhatsApp</a>
+</div>
+<div id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-close" onclick="closeLightbox(event)">✕</button>
+  <button class="lb-prev" onclick="lightboxNav(-1,event)">‹</button>
+  <div class="lb-box" onclick="event.stopPropagation()">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-info">
+      <span id="lbBadge" class="badge"></span>
+      <h3 id="lbName"></h3>
+      <p id="lbDesc"></p>
+      <p><span id="lbPrice" class="price"></span> <span id="lbOld" class="old"></span> <small id="lbTotal"></small></p>
+      <p id="lbCat" style="font-size:13px;color:#666"></p>
+      <button class="btn" id="lbAddBtn"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+      <button class="btn secondary" onclick="closeLightbox(event)"><i class="fa-solid fa-xmark"></i> Close</button>
+      <p style="font-size:12px;color:#888;text-align:center;margin-top:6px"><i class="fa-solid fa-hand-pointer"></i> Tap outside to close • Use arrows for next</p>
+    </div>
+  </div>
+  <button class="lb-next" onclick="lightboxNav(1,event)">›</button>
+</div>
+<div id="installBanner">
+  <div style="font-size:32px"><i class="fa-solid fa-crown" style="color:#ff2e88"></i></div>
+  
+  <div style="flex:1"><b>Install SHEIN by Melsie</b><br><small>Add to Home Screen - shop faster, works offline!</small></div>
+  <button onclick="installApp()"><i class="fa-solid fa-download"></i> Install</button>
+  <button onclick="dismissInstall()" class="close-install">✕</button>
+</div>
+
+
+<div id="splash" style="display:none">
+  <div class="splash-card">
+    <button id="splashSkipTop" onclick="skipSplash()" style="position:absolute;top:14px;right:14px;background:#eee;border:0;padding:7px 12px;border-radius:20px;font-weight:700">Skip →</button>
+
+    <div id="splash1" style="display:block">
+  <div class="splash-icon"><i class="fa-solid fa-crown"></i></div>
+  <span class="badge"><i class="fa-solid fa-sparkles"></i> WELCOME TO SHEIN BY MELSIE</span>
+  <h2>Shop Smart.<br><span style="color:#ff2e88">Pay Less.</span><br>Look Amazing.</h2>
+  <p><i class="fa-solid fa-location-dot" style="color:#ff2e88"></i> Your trusted SHEIN shopping partner in Zimbabwe! Ladies, Men, Kids & Gadgets - all in one place.</p>
+  <div class="splash-mini">
+    <span><i class="fa-solid fa-person-dress"></i> Ladies</span>
+    <span><i class="fa-solid fa-person"></i> Men</span>
+    <span><i class="fa-solid fa-children"></i> Kids</span>
+    <span><i class="fa-solid fa-headphones"></i> Gadgets</span>
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+    <span style="background:#fff0f6;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700"><i class="fa-solid fa-truck-fast"></i> 7-14 Days</span>
+    <span style="background:#fff0f6;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700"><i class="fa-solid fa-wallet"></i> 50% Deposit</span>
+    <span style="background:#fff0f6;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700"><i class="fa-solid fa-shield-halved"></i> Safe & Tracked</span>
+  </div>
+</div>
+
+    <div id="splash2" style="display:none">
+  <div class="splash-icon" style="background:#111"><i class="fa-solid fa-box-open"></i></div>
+  <span class="badge"><i class="fa-solid fa-truck-fast"></i> HOW IT WORKS</span>
+  <h2>Easy As<br><span style="color:#ff2e88">1 - 2 - 3</span></h2>
+  <div class="splash-list">
+    <p><i class="fa-solid fa-magnifying-glass" style="color:#ff2e88"></i> <b>Find</b> - Shop here or Pre-Order from SHEIN</p>
+    <p><i class="fa-solid fa-wallet" style="color:#ff2e88"></i> <b>Deposit 50%</b> - Pay half now, half on arrival</p>
+    <p><i class="fa-solid fa-bag-shopping" style="color:#ff2e88"></i> <b>Collect</b> - 7-14 days, track every step</p>
+  </div>
+  <p style="background:#fff0f6;padding:10px;border-radius:12px"><i class="fa-solid fa-tag"></i> Just <b>$1 per item</b> service fee! Example: $12 + $1 = $13</p>
+</div>
+
+    <div id="splash3" style="display:none">
+  <div class="splash-icon" style="background:#25D366"><i class="fa-brands fa-whatsapp"></i></div>
+  <span class="badge"><i class="fa-solid fa-wallet"></i> PAY EASY & TRACK</span>
+  <h2>Pay With<br><span style="color:#ff2e88">EcoCash / InnBucks</span></h2>
+  <p><i class="fa-solid fa-money-bill-wave"></i> Pay deposit, send proof on WhatsApp, track your order from Received to Delivered.</p>
+  <div class="pay-logos" style="margin:12px 0">
+    <div class="logo-ecocash"><span class="eco">Eco</span><span class="cash">Cash</span></div>
+    <div class="logo-innbucks"><span class="dots"><i></i><i></i><i></i><i></i></span><span>InnBucks</span></div>
+  </div>
+  <p style="font-size:13px;color:#666"><i class="fa-solid fa-shield-halved"></i> Safe <i class="fa-solid fa-circle-check"></i> Tracked <i class="fa-solid fa-location-dot"></i> Trusted in Harare</p>
+</div>
+
+    <div id="splash4" style="display:none">
+  <div class="splash-icon" style="width:70px;height:70px;font-size:28px"><i class="fa-solid fa-user"></i></div>
+  <h2 style="font-size:24px">Welcome Back<br><span style="color:#ff2e88">Login To Continue</span></h2>
+  <p style="font-size:13px;color:#666"><i class="fa-solid fa-lock" style="color:#ff2e88"></i> Login to see your orders, cart & track delivery.</p>
+  
+  <div style="display:flex;gap:8px;margin:12px 0">
+    <button class="btn" id="authLoginTab" onclick="toggleAuthMode('login')"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+    <button class="btn secondary" id="authSignupTab" onclick="toggleAuthMode('signup')"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
+  </div>
+  
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-envelope" style="color:#ff2e88"></i> Email</label>
+    <input id="loginEmail" type="email" placeholder="e.g. chido@gmail.com">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-lock" style="color:#ff2e88"></i> Password</label>
+    <input id="loginPass" type="password" placeholder="Your password">
+    <button class="btn green" onclick="doAuthLogin()"><i class="fa-solid fa-right-to-bracket"></i> Login now</button>
+    <button class="btn secondary" onclick="showForgotBox()"><i class="fa-solid fa-key"></i> Forgot Password?</button>
+    <div id="forgotBox" style="display:none;border:2px dashed #ff2e88;padding:12px;border-radius:12px;margin-top:10px">
+      <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-envelope" style="color:#ff2e88"></i> Email To Reset</label>
+      <input id="forgotEmail" type="email" placeholder="e.g. chido@gmail.com">
+      <button class="btn" onclick="doForgotPassword()"><i class="fa-solid fa-paper-plane"></i> Send Reset Link</button>
+      <p id="forgotMsg" style="font-size:13px"></p>
+    </div>
+  </div>
+  
+  <!-- SIGNUP -->
+  <div id="signupBox" style="display:none">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-user" style="color:#ff2e88"></i> Your Name</label>
+    <input id="signupName" placeholder="e.g. Chido Moyo">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i> WhatsApp Number</label>
+    <input id="signupPhone" placeholder="e.g. 0786895623" inputmode="tel">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-location-dot" style="color:#ff2e88"></i> City</label>
+    <input id="signupCity" placeholder="e.g. Harare">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-envelope" style="color:#ff2e88"></i> Email</label>
+    <input id="signupEmail" type="email" placeholder="e.g. chido@gmail.com">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-lock" style="color:#ff2e88"></i> Password</label>
+    <input id="signupPass" type="password" placeholder="6+ characters">
+    <label style="text-align:left;display:block;font-size:13px;font-weight:700"><i class="fa-solid fa-lock" style="color:#ff2e88"></i> Confirm Password</label>
+    <input id="signupPass2" type="password" placeholder="Repeat password">
+    <button class="btn" onclick="doAuthSignUp()"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+  </div>
+  
+  <button class="btn secondary" onclick="skipAuthToGuest()" style="margin-top:10px"><i class="fa-solid fa-eye"></i> Skip - Browse As Guest</button>
+  <p style="font-size:12px;color:#999;margin-top:8px"><i class="fa-solid fa-shield-halved"></i> Safe & Secure - Your details stay private</p>
+</div>
+
+    <div id="splashDots" style="display:flex;gap:8px;justify-content:center;margin:16px 0">
+      <span id="dot1" onclick="goSplash(1)" style="width:28px;height:10px;border-radius:20px;background:#ff2e88;display:block"></span>
+      <span id="dot2" onclick="goSplash(2)" style="width:10px;height:10px;border-radius:50%;background:#ddd;display:block"></span>
+      <span id="dot3" onclick="goSplash(3)" style="width:10px;height:10px;border-radius:50%;background:#ddd;display:block"></span>
+      <span id="dot4" onclick="goSplash(4)" style="width:10px;height:10px;border-radius:50%;background:#ddd;display:block"></span>
+    </div>
+    <button class="btn" id="splashNextBtn" onclick="nextSplash()">Next →</button>
+    <p id="splashStepLabel">Step <span id="splashStepNum">1</span> of 4</p>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
