@@ -1,29 +1,19 @@
-# Supabase migration
+# Supabase setup: auth, admin, products, checkout, orders
 
-## Apply schema
+1. Back up the project and run `supabase/migrations/20261128000000_secure_store.sql` in the Supabase SQL editor.
+2. Populate `public.products` with products. The storefront reads only active rows.
+3. Create the administrator as a normal Supabase Auth user. Promote the account using a trusted SQL session (never from browser code):
 
-1. Apply `supabase/schema.sql` first for products and public read policies.
-2. Apply `supabase/production.sql` for profiles, carts, orders, payments, and admins.
-3. In Supabase Authentication, create the initial administrator account.
-4. Add that account's UUID to `public.admin_users` using the Supabase SQL editor or a trusted SQL session:
+   ```sql
+   insert into public.admin_users(user_id)
+   values ('AUTH_USER_UUID');
+   ```
 
-```sql
-insert into public.admin_users (user_id)
-values ('00000000-0000-0000-0000-000000000000');
-```
+4. Confirm the current browser key is only Supabase's publishable/anon key. Never deploy a `service_role` or secret key in JavaScript. Keep the existing public key's RLS restrictions in place.
+5. Deploy the site over HTTPS. On the first admin login, verify that `is_admin()` returns true and unauthorized accounts are signed back out.
 
-Replace the UUID with the real authenticated user's UUID. Do not expose service-role credentials in the browser.
+The runtime adapter in `js/secure-runtime.js` replaces the PIN flow, stores authenticated profiles/carts/orders/payments in Supabase, calculates checkout totals in a database function using current product prices, and loads the admin dashboard from Supabase. RLS is the enforcement layer; the client-side admin flag is only for rendering.
 
-## Security model
+Legacy browser localStorage is no longer authoritative for admin, profile, cart, or order access. Existing localStorage data is deliberately not copied to the server automatically. Migrate any records only with a reviewed one-time trusted script, because browser values are user-editable.
 
-- Admin status is read from `public.admin_users` and is also enforced by RLS.
-- There is no PIN, localStorage admin flag, or client-side-only authorization.
-- Customers may read and modify only their own profile and cart.
-- Customers may create orders only as their authenticated user.
-- Order totals are calculated in the `create_order` RPC from server-owned active product prices.
-- Only admins may update/delete orders and add payment records.
-- The browser may use only the Supabase publishable/anon key. Never add a service-role or secret key.
-
-## Migration note
-
-Old localStorage profile, cart, admin PIN, and order data will not be treated as authority. Existing users must authenticate and their data may be migrated through a one-time trusted server script.
+`index.html` already loads `app.js` followed by `supabase-products.js`; that bootstrap loads the secure runtime after the legacy globals. Review the migration SQL in a staging Supabase project first. This prototype's order creation requires a signed-in user and a profile name + WhatsApp number. Existing pre-order free-text checkout is not yet migrated to a dedicated RPC and should remain disabled for production until a server-validated preorder workflow is added.
